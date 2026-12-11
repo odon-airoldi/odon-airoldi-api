@@ -27,7 +27,7 @@ router.get("/", (req, res) => {
     // Ordine: prima i lavori con una position (1, 2, 3…), poi quelli a 0, per id
     // all() restituisce tutte le righe come array di oggetti
     const works = db.prepare(`
-        SELECT id, slug, title, type, description, url, url_text
+        SELECT id, slug, title, type, description, url, url_text, year_start, year_end
         FROM works
         WHERE @type IS NULL OR type = @type
         ORDER BY position = 0, position, id
@@ -38,7 +38,7 @@ router.get("/", (req, res) => {
     // Senza WHERE: con ?type=website arrivano anche quelle dei graphic, inutilizzate (poche righe, va bene così)
     const images = db.prepare(`
         SELECT work_id, path
-        FROM images
+        FROM work_images
         ORDER BY position = 0, position, id
     `).all();
 
@@ -71,7 +71,7 @@ router.get("/:slug", (req, res) => {
     // il lavoro con quello slug. get() restituisce una riga sola, o undefined se non esiste.
     // id serve per cercare le immagini, ma non verrà inviato nella risposta
     const work = db.prepare(`
-        SELECT id, slug, title, type, description, url, url_text
+        SELECT id, slug, title, type, description, url, url_text, year_start, year_end
         FROM works
         WHERE slug = @slug
     `).get({ slug });
@@ -90,7 +90,7 @@ router.get("/:slug", (req, res) => {
     // Senza WHERE: con ?type=website arrivano anche quelle dei graphic, inutilizzate (poche righe, va bene così)
     const images = db.prepare(`
         SELECT path
-        FROM images
+        FROM work_images
         WHERE work_id = @work_id
         ORDER BY position = 0, position, id
     `).all({ work_id: id });

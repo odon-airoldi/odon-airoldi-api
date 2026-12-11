@@ -6,6 +6,11 @@ import cors from "cors";
 // rotte dei lavori (src/routes/works.js)
 import worksRouter from "./routes/works.js";
 
+// rotte di stack, esperienza e formazione (solo index)
+import stackRouter from "./routes/stack.js";
+import experienceRouter from "./routes/experience.js";
+import educationRouter from "./routes/education.js";
+
 // gestione di indirizzi inesistenti ed errori (src/middleware/errors.js)
 import { notFound, errorHandler } from "./middleware/errors.js";
 
@@ -25,6 +30,9 @@ app.use(cors({ origin: allowedOrigins }));
 
 // tutte le richieste che iniziano con /api/works passano al router dei lavori
 app.use("/api/works", worksRouter);
+app.use("/api/stack", stackRouter);
+app.use("/api/experience", experienceRouter);
+app.use("/api/education", educationRouter);
 
 // rotta di controllo: risponde se l'API è attiva
 app.get("/api/health", (req, res) => {
